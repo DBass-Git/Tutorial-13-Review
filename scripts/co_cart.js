@@ -35,7 +35,26 @@ window.addEventListener('load', function() {
    }
 });
 
+function calcCart() {
+   var mCost = cart.elements.modelCost.value;
+   var quantity = cart.elements.modelQty.value;
 
+   var orderCost = mCost*quantity;
+   cart.elements.orderCost.value = formatUSCurrency(orderCost);
+
+   var shipCost = document.querySelector('input[name="shipping"]:checked').value*quantity;
+   cart.elements.shippingCost.value = formatNumber(shipCost, 2);
+
+   cart.elements.subTotal.value = formatNumber(orderCost + shipCost, 2);
+
+   var salesTax = 0.05*(orderCost + shipCost);
+   cart.elements.salesTax.value = formatNumber(salesTax, 2);
+
+   var cartTotal = orderCost + shipCost + salesTax;
+   cart.elements.cartTotal.value = formatUSCurrency(cartTotal);
+
+   cart.elements.shippingType.value = document.querySelector('input[name= "shipping"]:checked');
+}
 
 
 
